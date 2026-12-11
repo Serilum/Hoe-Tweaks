@@ -1,7 +1,7 @@
 package com.serilum.hoetweaks.events;
 
-import com.natamus.collective.functions.CompareBlockFunctions;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.CompareBlockFunctions;
+import com.serilum.collective.services.Services;
 import com.serilum.hoetweaks.config.ConfigHandler;
 import com.serilum.hoetweaks.util.Util;
 import net.minecraft.core.BlockPos;
@@ -74,7 +74,7 @@ public class HoeEvent {
 		
 		level.playSound(null, cpos.getX(), cpos.getY(), cpos.getZ(), SoundEvents.HOE_TILL, SoundSource.BLOCKS, 0.5F, 1.0F);
 		
-		player.swingAndResetAttackStrength(hand, SwingAnimation.DEFAULT, false);
+		player.swing(hand, SwingAnimation.DEFAULT, false);
 		
 		if (!player.isCreative()) {
 			stack.hurtAndBreak(damage, (ServerLevel)level, (ServerPlayer)player, (item) -> { });

@@ -1,7 +1,7 @@
 package com.serilum.hoetweaks.util;
 
-import com.natamus.collective.functions.BlockFunctions;
-import com.natamus.collective.functions.CompareBlockFunctions;
+import com.serilum.collective.functions.BlockFunctions;
+import com.serilum.collective.functions.CompareBlockFunctions;
 import com.serilum.hoetweaks.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;

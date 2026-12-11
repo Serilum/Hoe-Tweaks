@@ -1,7 +1,7 @@
 package com.serilum.hoetweaks;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.hoetweaks.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.hoetweaks.neoforge.events.NeoForgeHoeEvent;
 import com.serilum.hoetweaks.util.Reference;
