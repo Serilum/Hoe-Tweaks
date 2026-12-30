@@ -6,7 +6,7 @@ iconFile="icon.png"
 
 [[mods]]
 modId="hoetweaks"
-version="3.7"
+version="3.8"
 displayName="Hoe Tweaks"
 displayURL="https://serilum.com/mod/hoe-tweaks"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.hoetweaks]]
     modId="collective"
     type="required"
-    versionRange="[9.2,)"
+    versionRange="[9.12,)"
     ordering="NONE"
     side="BOTH"
 

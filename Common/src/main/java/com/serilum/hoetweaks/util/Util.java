@@ -27,6 +27,9 @@ public class Util {
 		if (itemPath.startsWith("stone")) {
 			range = ConfigHandler.stoneTierHoeRange;
 		}
+		else if (itemPath.startsWith("copper")) {
+			range = ConfigHandler.copperTierHoeRange;
+		}
 		else if (itemPath.startsWith("gold")) {
 			range = ConfigHandler.goldTierHoeRange;
 		}
@@ -43,13 +46,13 @@ public class Util {
 		return range;
 	}
 	
-	public static int processSoilGetDamage(Level world, BlockPos pos, int range, Block blocktoset, boolean checkforfarmland) {
+	public static int processSoilGetDamage(Level level, BlockPos pos, int range, Block blocktoset, boolean checkforfarmland) {
 		int damage = 0;
 		
 		Iterator<BlockPos> blockstotill = BlockPos.betweenClosedStream(pos.getX()-range, pos.getY(), pos.getZ()-range, pos.getX()+range, pos.getY(), pos.getZ()+range).iterator();
 		while(blockstotill.hasNext()) {
 			BlockPos apos = blockstotill.next();
-			Block ablock = world.getBlockState(apos).getBlock();
+			Block ablock = level.getBlockState(apos).getBlock();
 			if (!checkforfarmland && !CompareBlockFunctions.isDirtBlock(ablock)) {
 				continue;
 			}
@@ -58,15 +61,15 @@ public class Util {
 			}
 			
 			BlockPos posabove = apos.above();
-			Block blockabove = world.getBlockState(posabove).getBlock();
+			Block blockabove = level.getBlockState(posabove).getBlock();
 			if (blockabove instanceof BushBlock) {
-				BlockFunctions.dropBlock(world, posabove);
+				BlockFunctions.dropBlock(level, posabove);
 			}
 			else if (!blockabove.equals(Blocks.AIR)) {
 				continue;
 			}
 			
-			world.setBlock(apos, blocktoset.defaultBlockState(), 3);
+			level.setBlock(apos, blocktoset.defaultBlockState(), 3);
 			damage += 1;
 		}
 		
