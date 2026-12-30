@@ -74,7 +74,7 @@ public class HoeEvent {
 		
 		level.playSound(null, cpos.getX(), cpos.getY(), cpos.getZ(), SoundEvents.HOE_TILL, SoundSource.BLOCKS, 0.5F, 1.0F);
 		
-		player.swingAndResetAttackStrength(hand, SwingAnimation.DEFAULT, false);
+		((ServerPlayer)player).swingAndResetAttackStrength(hand, SwingAnimation.DEFAULT, false);
 		
 		if (!player.isCreative()) {
 			stack.hurtAndBreak(damage, (ServerLevel)level, (ServerPlayer)player, (item) -> { });
@@ -83,7 +83,7 @@ public class HoeEvent {
 		return false;
 	}
 	
-	public static float onHarvestBreakSpeed(Level world, Player player, float digSpeed, BlockState state) {
+	public static float onHarvestBreakSpeed(Level level, Player player, float digSpeed, BlockState state) {
 		ItemStack handstack = player.getMainHandItem();
 		if (!Services.TOOLFUNCTIONS.isHoe(handstack)) {
 			return digSpeed;

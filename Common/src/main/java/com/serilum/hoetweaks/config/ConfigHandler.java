@@ -15,6 +15,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean mustCrouchToHaveBiggerHoeRange = true;
 	@Entry(min = 0, max = 32) public static int woodenTierHoeRange = 0;
 	@Entry(min = 0, max = 32) public static int stoneTierHoeRange = 1;
+	@Entry(min = 0, max = 32) public static int copperTierHoeRange = 1;
 	@Entry(min = 0, max = 32) public static int goldTierHoeRange = 2;
 	@Entry(min = 0, max = 32) public static int ironTierHoeRange = 2;
 	@Entry(min = 0, max = 32) public static int diamondTierHoeRange = 3;
@@ -35,6 +36,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("stoneTierHoeRange", Arrays.asList(
 			"The stone hoe till range (default while crouching). 1 = 3x3"
+		));
+		configMetaData.put("copperTierHoeRange", Arrays.asList(
+			"The copper hoe till range (default while crouching). 1 = 3x3"
 		));
 		configMetaData.put("goldTierHoeRange", Arrays.asList(
 			"The gold hoe till range (default while crouching). 2 = 5x5"
